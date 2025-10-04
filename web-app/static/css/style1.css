@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0; 
+}
+.exercise-title {
+    text-align: center;  
+    font-size: 22px; 
+    margin-bottom: 5px;
+}
+
+
+.search-exercise-title {
+    flex: 1;
+    text-align: center;
+    font-size: 22px;
+}
+
+.instruction-title {
+    flex: 1;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.exercise-container, .search-container, .exercise-instruct-container, .progress-container {
+    width: 100vw; 
+    max-width: 500px;
+    min-width: 300px; 
+    height: auto; 
+    min-height: 100vh; 
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 20px; 
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    margin-bottom: 20px;  
+}
+.header-container {
+    display: flex;
+    justify-content: center;  
+    align-items: center;      
+    width: 100%;
+    margin-top:40px;
+    margin-bottom:30px;
+}
+
+.search-message p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.exercise-image {
+    width: 100%;
+    height: 180px;
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+input {
+    display: inline-block;
+    width: 100%;
+    padding: 5px;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.exercise-description, .progress-report {
+    margin-bottom: 5px;
+    margin-top:20px;
+}
+
+.exercise-description p, .exercise-instruct p, .exercise-list p{
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.progress-report p {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.more-info a {
+    margin-top:10px;
+    font-size: 12px;
+    color: #4CAF50;
+}
+
+.exercise-data {
+    margin-bottom: 5px;
+}
+
+.exercise-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 2px;
+    margin-top:10px;
+}
+
+.search-btn {
+    background-color: rgb(17, 52, 122);  
+    color: white;  
+    border: none;  
+    padding: 10px 0; 
+    font-size: 16px;  
+    width: 100%; 
+    cursor: pointer; 
+    border-radius: 5px; 
+
+}
+
+.progress-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.progress-item-data {
+    display: flex;
+    flex-direction: column;
+    margin-right: 30px;
+}
+
+.exercise-item label, .progress-tiem label {
+    flex-grow: 1;
+    font-size: 14px;
+    margin-left: 20px;
+}
+
+.add-btn, .back-btn, .add-todo-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    text-align: center;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.exercise-save-btn{
+    background-color: rgb(17, 52, 122);  
+    color: white;  
+    border: none;  
+    padding: 10px 0; 
+    font-size: 16px;  
+    width: 100%; 
+    cursor: pointer; 
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.add-btn {
+    flex: 0 0 15%;
+    margin-bottom: 5px;
+}
+
+.back-btn {
+    background-color: rgb(17, 52, 122);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+    position: absolute;
+    top: 3vh;
+    left: 5vw;
+    margin-bottom: 20px;
+}
+
+.add-todo-btn {
+    margin-bottom: 5px;
+}
+
+.exercise-data label {
+    flex-grow: 1;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: gray;
+    margin-top: 20px;  
+    padding: 10px 0;  
+    background-color: #fff;
+    width: 100%;  
+}
+
+footer a {
+    color: gray;
+    text-decoration: none;
+}
+
+.exercise-list{
+    margin-top:30px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(17, 52, 122);
+    color: white;
+    padding: 10px 10px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 1000;
+}
+
+.navbar > a {
+    flex-grow: 1;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    padding: 10px 10px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar > a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.clickedNav {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dialog {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.dialog-confirm {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.dialog-cancel {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}

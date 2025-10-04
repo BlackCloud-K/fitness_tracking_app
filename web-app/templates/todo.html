@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+
+    <div class="todo-container">
+        <header>
+            <h1>Today's Exercise List</h1>
+            <p id="current-date"></p>
+            <button class="add-todo-btn" onclick="window.location.href='/search';">Add</button>
+        </header>
+
+        <section class="welcome-message">
+            <p>Welcome back! Ready to tackle today's exercises? Stay focused and consistent to achieve your fitness goals.
+                Don't forget to start your workout today! Keep pushing forward and remember: consistency is key to progress.</p>
+        </section>
+
+        <div class="todo-list">
+            {% for exercise in exercises %}
+            <div class="todo-item">
+                <input type="checkbox" class="task-checkbox" >
+                <button class="exercise-btn" onclick="redirectToEditPage('{{ exercise.exercise_todo_id }}')">
+                    {{ exercise.workout_name }}
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="delete-all-btn" onclick="deleteAllTasks();">Delete</button>
+        <footer>
+            <p>All rights reserved. <a href="#">Privacy policy</a></p>
+        </footer>
+        <nav class="navbar">
+            <a href="/todo" class="clickedNav">To Do</a>
+            <a href="/plan">Plan</a>
+            <a href="/user" >User</a>
+        </nav>
+    </div>
+    
+
+    <script>
+        document.querySelectorAll('.task-checkbox').forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                });
+        });
+        const utcDate = new Date();
+        utcDate.setHours(utcDate.getHours() + 5);
+
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric'
+        };
+
+        const formattedDate = utcDate.toLocaleDateString('en-US', options);
+
+        document.getElementById('current-date').innerText = formattedDate;
+
+
+        function deleteAllTasks() {
+            window.location.href = `/todo/delete_by_date?date=${formattedDate}`; 
+        }
+
+        function redirectToEditPage(exerciseTodoId) {
+            window.location.href = `/edit?exercise_todo_id=${exerciseTodoId}&date=${formattedDate}`;
+        }
+
+
+    </script>
+    
+</body>
+
+</html>

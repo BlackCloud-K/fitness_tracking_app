@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style4.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/todo" class="nav-link">To Do</a>
+        <a href="/plan" class="nav-link">Plan</a>
+        <a href="/user" class="nav-link clickedNav">User</a>
+    </nav>
+
+    <div class="user-profile-container">
+        <header class="profile-header">
+            <h1>User Profile</h1>
+            <p>Welcome to your Workout Journey!!!</p>
+        </header>
+
+        <h2 class="user-name">{{ user.username }}</h2>
+
+        <div class="personal-info">
+            <h3>Personal Info:</h3>
+            <p>Name: {{ user.name }}</p>
+            <p>Sex: {{ user.sex }}</p>
+            <p>Height: {{ user.height }} cm</p>
+            <p>Weight: {{ user.weight }} kg</p>
+            <p>Goal Weight: {{ user.goal_weight }} kg</p>
+        </div>
+
+        <div class="workout-track">
+            <h3>Workout Calendar</h3>
+            <div class="track-header" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-right: 20px;"> 
+                <div class="day-header">Sun</div>
+                <div class="day-header">Mon</div>
+                <div class="day-header">Tue</div>
+                <div class="day-header">Wed</div>
+                <div class="day-header">Thu</div>
+                <div class="day-header">Fri</div>
+                <div class="day-header">Sat</div>
+            </div>
+            <div class="calendar-grid" id="workout-calendar" style="margin-left: 20px"></div>
+        </div>
+
+        <div class="profile-buttons">
+            <button class="update-profile-btn" onclick="window.location.href='/update';">Update My Profile</button>
+            <button class="generate-plan-btn">Generate Weekly Plan</button>
+        </div>
+        <button class="logout-btn" onclick="window.location.href='/logout';">Log Out</button>
+
+        <footer class="profile-footer">
+            <p>All rights reserved. <a href="#">Privacy policy</a></p>
+        </footer>
+    </div>
+    <div id="plan-dialogue" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Weekly Plan Generated Successfully!</h2>
+            <p id="plan-description"></p>
+        </div>
+    </div>
+    
+</body>
+<script>
+    document.querySelector('.generate-plan-btn').addEventListener('click', function() {
+        fetch('/api/generate-weekly-plan', {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.success) {
+                const dialogue = document.getElementById('plan-dialogue');
+                const description = document.getElementById('plan-description');
+                const closeButton = document.querySelector('.close-btn');
+
+                if (result.plan && result.plan.Explaining) {
+                    description.textContent = result.plan.Explaining;
+                    saveGeneratedPlan(result.plan);
+                } else {
+                    console.error("Explaining key not found in result.plan:", result.plan);
+                    description.textContent = "No explanation available.";
+                }
+
+                dialogue.classList.remove('hidden');
+
+                closeButton.addEventListener('click', () => {
+                    dialogue.classList.add('hidden');
+                });
+
+            } else {
+                alert('Failed to generate weekly plan: ' + result.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error generating weekly plan:', error);
+            alert('An error occurred while generating the weekly plan.');
+        });
+    });
+
+    function generateWorkoutCalendar(workoutData) {
+        console.log(workoutData)
+        const calendar = document.getElementById("workout-calendar");
+        const header = document.querySelector(".track-header");
+
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const firstDayOfWeek = new Date(year, month, 1).getDay();
+
+        for (let i = 0; i < firstDayOfWeek; i++) {
+            const emptyCell = document.createElement("div");
+            emptyCell.classList.add("empty-cell");
+            calendar.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            let intensity = workoutData[dateStr] || 0; 
+            if (intensity>=7){
+                intensity = 7;
+            }
+
+            const dayCell = document.createElement("div");
+            dayCell.classList.add("day-cell");
+            dayCell.setAttribute("data-intensity", intensity);
+            dayCell.title = `Date: ${dateStr}\nTasks: ${workoutData[dateStr] || 0}`;
+            calendar.appendChild(dayCell);
+        }
+    }
+
+    fetch("/api/workout-data")
+        .then((response) => response.json())
+        .then((data) => {
+            generateWorkoutCalendar(data);
+        })
+        .catch((error) => console.error("Error fetching workout data:", error));
+
+    function saveGeneratedPlan(plan) {
+        fetch('/api/plan/save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({plan}),
+        })
+            .then((response) => response.json())
+            .then((saveResult) => {
+                if (saveResult.success) {
+                    console.log('Plan saved successfully:', saveResult.message);
+                } else {
+                    console.error('Failed to save the plan:', saveResult.message);
+                }
+            })
+            .catch((error) => {
+                console.error('Error saving the plan:', error);
+            });
+    }
+</script>
+</html>

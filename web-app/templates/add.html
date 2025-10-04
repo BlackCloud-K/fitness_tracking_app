@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Exercises</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/todo">To Do</a>
+        <a href="/plan">Plan</a>
+        <a href="/user" >User</a>
+    </nav>
+
+    <div class="search-container">
+        <header>
+            <button class="back-btn" onclick="window.location.href='/todo';">Back</button>
+        </header>
+
+        <section class="recommendation-message">
+            <p>Here are the exercises matching your search. You can add them to your to-do list by clicking the "Add" button.</p>
+            <p>Feel free to explore different exercises and customize your workout routine to fit your goals. Consistency is key to making progress!</p>
+        </section>
+
+        <div class="exercise-list">
+            {% for exercise in exercises %}
+            <div class="exercise-item">
+                <button class="exercise-btn" onclick="window.location.href='/instructions?exercise_id={{ exercise._id }}'">
+                    {{ exercise.workout_name }}
+                </button>
+                <button class="add-btn" data-id="{{ exercise._id }}">Add</button>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="search-btn" onclick="window.location.href='/search';">Search</button>
+
+    </div>
+    <div id="date-dialog" class="dialog">
+        <form id="date-form">
+            <label for="selected-date">Select Date:</label>
+            <input type="date" id="selected-date" required>
+            <div class="dialog-buttons">
+                <button type="button" class="dialog-cancel">Cancel</button>
+                <button type="submit" class="dialog-confirm">Add</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const exercisesLength = {{ exercises_length }};
+
+        const dialog = document.getElementById('date-dialog');
+        const form = document.getElementById('date-form');
+        let selectedExerciseId = null;
+
+        function closeDialog() {
+            dialog.style.display = 'none';
+            selectedExerciseId = null;
+        }
+
+        function openDialog(exerciseId) {
+            selectedExerciseId = exerciseId;
+            dialog.style.display = 'block';
+        }
+
+        document.querySelectorAll('.add-btn').forEach(function(button) {
+            button.addEventListener('click', function() {
+                const exerciseId = this.getAttribute('data-id');
+                openDialog(exerciseId);
+            });
+        });
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const selectedDate = document.getElementById('selected-date').value;
+
+            if (!selectedExerciseId || !selectedDate) {
+                alert('Please select a date.');
+                return;
+            }
+
+            fetch(`/add_exercise?exercise_id=${selectedExerciseId}&date=${selectedDate}`, {
+                method: 'POST',
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Exercise added successfully!');
+                    closeDialog();
+                } else {
+                    alert('Failed to add the exercise.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while adding the exercise.');
+            });
+        });
+
+        document.querySelector('.dialog-cancel').addEventListener('click', closeDialog);
+    </script>
+
+</body>
+</html>

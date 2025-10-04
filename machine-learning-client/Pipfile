@@ -1,0 +1,21 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+python-dotenv = "*"
+google-cloud-speech = "*"
+google-auth = "*"
+flask = "*"
+"google.generativeai" = "*"
+"google.ai.generativelanguage" = "*"
+
+[dev-packages]
+pytest = "*"
+pylint = "*"
+black = "*"
+pytest-cov = "*"
+
+[requires]
+python_version = "3.12"
